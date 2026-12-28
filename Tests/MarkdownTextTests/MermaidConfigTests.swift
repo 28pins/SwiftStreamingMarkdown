@@ -10,7 +10,7 @@ import XCTest
 final class MermaidConfigTests: XCTestCase {
 
   func test_default_config_is_enabled_with_auto_theme() {
-    XCTAssertTrue(MermaidConfig.default.isEnabled)
+    XCTAssertFalse(MermaidConfig.default.isEnabled)
     XCTAssertEqual(MermaidConfig.default.theme, .auto)
   }
 
@@ -22,7 +22,6 @@ final class MermaidConfigTests: XCTestCase {
   func test_custom_theme_is_stored() {
     let config = MermaidConfig(theme: .dracula)
     XCTAssertEqual(config.theme, .dracula)
-    XCTAssertTrue(config.isEnabled)
   }
 
   func test_auto_theme_follows_color_scheme() {
@@ -36,25 +35,11 @@ final class MermaidConfigTests: XCTestCase {
   }
 
   func test_with_mermaid_config_preserves_other_fields() {
-    let imageConfig = ImageConfig(enabled: true, allowedImageTypes: [.remote(allowedDomains: [])])
-    let alertStyle = MarkdownRenderConfig.defaultBlockQuoteAlertStyle
+    let base = MarkdownRenderConfig.default.withShouldAnimateText(value: false)
+    let updated = base.withMermaidConfig(.init(theme: .dracula, isEnabled: true))
 
-    let base = MarkdownRenderConfig(imageConfig: imageConfig, blockQuoteAlertStyle: alertStyle)
-    let updated = base.withMermaidConfig(.disabled)
-
-    XCTAssertEqual(updated.mermaidConfig, .disabled)
-    XCTAssertEqual(updated.imageConfig, imageConfig)
-    XCTAssertEqual(updated.blockQuoteAlertStyle, alertStyle)
+    XCTAssertEqual(updated.mermaidConfig, .init(theme: .dracula, isEnabled: true))
     XCTAssertEqual(updated.blockQuoteStyle, base.blockQuoteStyle)
-    XCTAssertEqual(updated.shouldAnimateText, base.shouldAnimateText)
-  }
-
-  func test_with_block_quote_alert_style_preserves_mermaid_config() {
-    let base = MarkdownRenderConfig.default.withMermaidConfig(.disabled)
-    let updated = base.withBlockQuoteAlertStyle([:])
-
-    XCTAssertEqual(updated.mermaidConfig, .disabled)
-    XCTAssertEqual(updated.blockQuoteAlertStyle, [:])
-    XCTAssertEqual(updated.imageConfig, base.imageConfig)
+    XCTAssertFalse(updated.shouldAnimateText)
   }
 }

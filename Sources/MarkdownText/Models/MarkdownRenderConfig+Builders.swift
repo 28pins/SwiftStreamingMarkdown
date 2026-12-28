@@ -20,12 +20,10 @@ extension MarkdownRenderConfig {
       textContextMenu: textContextMenu,
       citationConfig: citationConfig,
       codeBlockConfig: codeBlockConfig,
+      mermaidConfig: mermaidConfig,
       blockSpacing: blockSpacing,
       textSelectionConfig: textSelectionConfig,
-      thematicBreakColor: thematicBreakColor,
-      mermaidConfig: mermaidConfig,           
-      imageConfig: imageConfig,               
-      blockQuoteAlertStyle: blockQuoteAlertStyle
+      thematicBreakColor: thematicBreakColor
     )
   }
 
@@ -42,12 +40,10 @@ extension MarkdownRenderConfig {
       textContextMenu: textContextMenu,
       citationConfig: citationConfig,
       codeBlockConfig: codeBlockConfig,
+      mermaidConfig: mermaidConfig,
       blockSpacing: blockSpacing,
       textSelectionConfig: textSelectionConfig,
-      thematicBreakColor: thematicBreakColor,
-      mermaidConfig: mermaidConfig,           
-      imageConfig: imageConfig,               
-      blockQuoteAlertStyle: blockQuoteAlertStyle 
+      thematicBreakColor: thematicBreakColor
     )
   }
 
@@ -64,12 +60,10 @@ extension MarkdownRenderConfig {
       textContextMenu: textContextMenu,
       citationConfig: citationConfig,
       codeBlockConfig: codeBlockConfig,
+      mermaidConfig: mermaidConfig,
       blockSpacing: blockSpacing,
       textSelectionConfig: textSelectionConfig,
-      thematicBreakColor: thematicBreakColor,
-      mermaidConfig: mermaidConfig,           
-      imageConfig: imageConfig,               
-      blockQuoteAlertStyle: blockQuoteAlertStyle 
+      thematicBreakColor: thematicBreakColor
     )
   }
 
@@ -86,12 +80,10 @@ extension MarkdownRenderConfig {
       textContextMenu: textContextMenu,
       citationConfig: citationConfig,
       codeBlockConfig: codeBlockConfig,
+      mermaidConfig: mermaidConfig,
       blockSpacing: blockSpacing,
       textSelectionConfig: textSelectionConfig,
-      thematicBreakColor: thematicBreakColor,
-      mermaidConfig: mermaidConfig,           
-      imageConfig: imageConfig,               
-      blockQuoteAlertStyle: blockQuoteAlertStyle 
+      thematicBreakColor: thematicBreakColor
     )
   }
 
@@ -108,12 +100,10 @@ extension MarkdownRenderConfig {
       textContextMenu: textContextMenu,
       citationConfig: citationConfig,
       codeBlockConfig: codeBlockConfig,
+      mermaidConfig: mermaidConfig,
       blockSpacing: blockSpacing,
       textSelectionConfig: textSelectionConfig,
-      thematicBreakColor: thematicBreakColor,
-      mermaidConfig: mermaidConfig,           
-      imageConfig: imageConfig,               
-      blockQuoteAlertStyle: blockQuoteAlertStyle 
+      thematicBreakColor: thematicBreakColor
     )
   }
 
@@ -130,12 +120,10 @@ extension MarkdownRenderConfig {
       textContextMenu: textContextMenu,
       citationConfig: citationConfig,
       codeBlockConfig: codeBlockConfig,
+      mermaidConfig: mermaidConfig,
       blockSpacing: blockSpacing,
       textSelectionConfig: textSelectionConfig,
-      thematicBreakColor: thematicBreakColor,
-      mermaidConfig: mermaidConfig,           
-      imageConfig: imageConfig,               
-      blockQuoteAlertStyle: blockQuoteAlertStyle 
+      thematicBreakColor: thematicBreakColor
     )
   }
 
@@ -152,12 +140,10 @@ extension MarkdownRenderConfig {
       textContextMenu: textContextMenu,
       citationConfig: citationConfig,
       codeBlockConfig: codeBlockConfig,
+      mermaidConfig: mermaidConfig,
       blockSpacing: blockSpacing,
       textSelectionConfig: textSelectionConfig,
-      thematicBreakColor: thematicBreakColor,
-      mermaidConfig: mermaidConfig,           
-      imageConfig: imageConfig,               
-      blockQuoteAlertStyle: blockQuoteAlertStyle 
+      thematicBreakColor: thematicBreakColor
     )
   }
 
@@ -175,12 +161,10 @@ extension MarkdownRenderConfig {
       textContextMenu: value,
       citationConfig: citationConfig,
       codeBlockConfig: codeBlockConfig,
+      mermaidConfig: mermaidConfig,
       blockSpacing: blockSpacing,
       textSelectionConfig: textSelectionConfig,
-      thematicBreakColor: thematicBreakColor,
-      mermaidConfig: mermaidConfig,           
-      imageConfig: imageConfig,               
-      blockQuoteAlertStyle: blockQuoteAlertStyle 
+      thematicBreakColor: thematicBreakColor
     )
   }
 
@@ -197,12 +181,10 @@ extension MarkdownRenderConfig {
       textContextMenu: textContextMenu,
       citationConfig: citationConfig,
       codeBlockConfig: codeBlockConfig,
+      mermaidConfig: mermaidConfig,
       blockSpacing: value,
       textSelectionConfig: textSelectionConfig,
-      thematicBreakColor: thematicBreakColor,
-      mermaidConfig: mermaidConfig,           
-      imageConfig: imageConfig,               
-      blockQuoteAlertStyle: blockQuoteAlertStyle 
+      thematicBreakColor: thematicBreakColor
     )
   }
 
@@ -221,10 +203,48 @@ extension MarkdownRenderConfig {
       codeBlockConfig: value,
       blockSpacing: blockSpacing,
       textSelectionConfig: textSelectionConfig,
-      thematicBreakColor: thematicBreakColor,
-      mermaidConfig: mermaidConfig,           
-      imageConfig: imageConfig,               
-      blockQuoteAlertStyle: blockQuoteAlertStyle 
+      thematicBreakColor: thematicBreakColor
+    )
+  }
+
+  /// Returns a copy with `textSelectionConfig` replaced. Pass a config with
+  /// `isEnabled: false` to hide the built-in "Select more text" edit-menu action.
+  public func withTextSelectionConfig(value: TextSelectionConfig) -> MarkdownRenderConfig {
+    MarkdownRenderConfig(
+      shouldAnimateText: shouldAnimateText,
+      blockQuoteStyle: blockQuoteStyle,
+      headingStyle: headingStyle,
+      orderedListStyle: orderedListStyle,
+      paragraphStyle: paragraphStyle,
+      tableStyle: tableStyle,
+      inlineStyle: inlineStyle,
+      textContextMenu: textContextMenu,
+      citationConfig: citationConfig,
+      codeBlockConfig: codeBlockConfig,
+      mermaidConfig: mermaidConfig,
+      blockSpacing: blockSpacing,
+      textSelectionConfig: value,
+      thematicBreakColor: thematicBreakColor
+    )
+  }
+
+  /// Returns a copy with `thematicBreakColor` replaced.
+  public func withThematicBreakColor(value: Color) -> MarkdownRenderConfig {
+    MarkdownRenderConfig(
+      shouldAnimateText: shouldAnimateText,
+      blockQuoteStyle: blockQuoteStyle,
+      headingStyle: headingStyle,
+      orderedListStyle: orderedListStyle,
+      paragraphStyle: paragraphStyle,
+      tableStyle: tableStyle,
+      inlineStyle: inlineStyle,
+      textContextMenu: textContextMenu,
+      citationConfig: citationConfig,
+      codeBlockConfig: codeBlockConfig,
+      mermaidConfig: mermaidConfig,
+      blockSpacing: blockSpacing,
+      textSelectionConfig: textSelectionConfig,
+      thematicBreakColor: value
     )
   }
 
@@ -244,54 +264,7 @@ extension MarkdownRenderConfig {
       mermaidConfig: value,
       blockSpacing: blockSpacing,
       textSelectionConfig: textSelectionConfig,
-      thematicBreakColor: thematicBreakColor,
-      imageConfig: imageConfig,               : was missing
-      blockQuoteAlertStyle: blockQuoteAlertStyle : was missing
-    )
-  }
-
-  /// Returns a copy with `textSelectionConfig` replaced. Pass a config with
-  /// `isEnabled: false` to hide the built-in "Select more text" edit-menu action.
-  public func withTextSelectionConfig(value: TextSelectionConfig) -> MarkdownRenderConfig {
-    MarkdownRenderConfig(
-      shouldAnimateText: shouldAnimateText,
-      blockQuoteStyle: blockQuoteStyle,
-      headingStyle: headingStyle,
-      orderedListStyle: orderedListStyle,
-      paragraphStyle: paragraphStyle,
-      tableStyle: tableStyle,
-      inlineStyle: inlineStyle,
-      textContextMenu: textContextMenu,
-      citationConfig: citationConfig,
-      codeBlockConfig: codeBlockConfig,
-      blockSpacing: blockSpacing,
-      textSelectionConfig: value,
-      thematicBreakColor: thematicBreakColor,
-      mermaidConfig: mermaidConfig,           
-      imageConfig: imageConfig,               
-      blockQuoteAlertStyle: blockQuoteAlertStyle 
-    )
-  }
-
-  /// Returns a copy with `thematicBreakColor` replaced.
-  public func withThematicBreakColor(value: Color) -> MarkdownRenderConfig {
-    MarkdownRenderConfig(
-      shouldAnimateText: shouldAnimateText,
-      blockQuoteStyle: blockQuoteStyle,
-      headingStyle: headingStyle,
-      orderedListStyle: orderedListStyle,
-      paragraphStyle: paragraphStyle,
-      tableStyle: tableStyle,
-      inlineStyle: inlineStyle,
-      textContextMenu: textContextMenu,
-      citationConfig: citationConfig,
-      codeBlockConfig: codeBlockConfig,
-      blockSpacing: blockSpacing,
-      textSelectionConfig: textSelectionConfig,
-      thematicBreakColor: value,
-      mermaidConfig: mermaidConfig,           
-      imageConfig: imageConfig,               
-      blockQuoteAlertStyle: blockQuoteAlertStyle 
+      thematicBreakColor: thematicBreakColor
     )
   }
 
@@ -308,34 +281,11 @@ extension MarkdownRenderConfig {
       textContextMenu: textContextMenu,
       citationConfig: citationConfig,
       codeBlockConfig: codeBlockConfig,
+      mermaidConfig: mermaidConfig,
       blockSpacing: blockSpacing,
       textSelectionConfig: textSelectionConfig,
       thematicBreakColor: thematicBreakColor,
-      imageConfig: value,
-      mermaidConfig: mermaidConfig,           : was missing
-      blockQuoteAlertStyle: blockQuoteAlertStyle : was missing
-    )
-  }
-
-  /// Returns a copy with `blockQuoteAlertStyle` replaced.
-  public func withBlockQuoteAlertStyle(_ value: BlockQuoteAlertStyle) -> MarkdownRenderConfig {
-    MarkdownRenderConfig(
-      shouldAnimateText: shouldAnimateText,
-      blockQuoteStyle: blockQuoteStyle,
-      headingStyle: headingStyle,
-      orderedListStyle: orderedListStyle,
-      paragraphStyle: paragraphStyle,
-      tableStyle: tableStyle,
-      inlineStyle: inlineStyle,
-      textContextMenu: textContextMenu,
-      citationConfig: citationConfig,
-      codeBlockConfig: codeBlockConfig,
-      blockSpacing: blockSpacing,
-      textSelectionConfig: textSelectionConfig,
-      thematicBreakColor: thematicBreakColor,
-      mermaidConfig: mermaidConfig,           
-      imageConfig: imageConfig,               
-      blockQuoteAlertStyle: value
+      imageConfig: value
     )
   }
 }

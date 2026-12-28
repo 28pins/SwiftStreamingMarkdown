@@ -68,14 +68,14 @@ public struct MermaidConfig: Hashable, Sendable {
   /// Create a mermaid configuration.
   /// - Parameters:
   ///   - theme: See `theme`. Defaults to `.auto`.
-  ///   - isEnabled: See `isEnabled`. Defaults to `true`.
-  public init(theme: Theme = .auto, isEnabled: Bool = true) {
+  ///   - isEnabled: See `isEnabled`. Defaults to `false`.
+  public init(theme: Theme = .auto, isEnabled: Bool = false) {
     self.theme = theme
     self.isEnabled = isEnabled
   }
 
   /// The default mermaid configuration, following the active color scheme.
-  public static let `default` = MermaidConfig()
+  public static let `default` = MermaidConfig(isEnabled: false)
 
   /// Mermaid diagram rendering disabled.
   public static let disabled = MermaidConfig(isEnabled: false)

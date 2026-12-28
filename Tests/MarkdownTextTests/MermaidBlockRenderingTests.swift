@@ -4,6 +4,7 @@
 //
 
 @testable import SwiftStreamingMarkdown
+import BeautifulMermaid
 import Markdown
 import XCTest
 
@@ -87,6 +88,29 @@ final class MermaidBlockRenderingTests: XCTestCase {
       return XCTFail("Expected a code block when mermaid rendering is disabled")
     }
     XCTAssertEqual(language, "mermaid")
+  }
+
+  func test_invalid_mermaid_source_is_rejected_by_async_renderer() async {
+    do {
+      _ = try await MermaidRenderer.prepareAsync(source: "not a diagram")
+      XCTFail("Expected invalid Mermaid source to fail parsing")
+    } catch {
+      XCTAssertNotNil(error)
+    }
+  }
+
+  func test_mermaid_info_string_with_parameters_stays_a_code_block() async {
+    let renderables = await renderables(for: """
+    ```mermaid title=example
+    graph TD
+      A --> B
+    ```
+    """)
+
+    XCTAssertEqual(renderables.count, 1)
+    guard case .codeBlock = renderables[0] else {
+      return XCTFail("Expected parameterized Mermaid info string to stay a code block")
+    }
   }
 
   func test_latex_block_is_not_intercepted_as_mermaid() async {

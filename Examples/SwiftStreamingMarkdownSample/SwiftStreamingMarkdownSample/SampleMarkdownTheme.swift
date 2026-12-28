@@ -51,12 +51,13 @@ enum SampleMarkdownTheme: String, CaseIterable, Identifiable {
 
   func renderConfig(for demonstration: Demonstration, isStreaming: Bool) -> MarkdownRenderConfig {
     resolvedConfig(for: demonstration)
-      .withTextContextMenu(value: demonstration.customContextMenu)
-      .withShouldAnimateText(value: isStreaming)
       .withImageConfig(ImageConfig(
         enabled: true,
         allowedImageTypes: [.remote(allowedDomains: ["markdownguide.org"]), .assetCatalog, .bundledResource]
       ))
+      .withMermaidConfig(MermaidConfig(isEnabled: true))
+      .withTextContextMenu(value: demonstration.customContextMenu)
+      .withShouldAnimateText(value: isStreaming)
   }
 
   private func resolvedTheme(for demonstration: Demonstration) -> SampleMarkdownTheme {

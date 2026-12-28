@@ -221,7 +221,7 @@ HTML blocks may render as plain text or be ignored depending on parser support.
 
 ## Mermaid diagram
 
-Mermaid fences render as interactive diagrams. Configure them via `MermaidConfig`; setting `.disabled` falls back to a readable fenced code block.
+The sample app opts into Mermaid rendering. Apps that use the default configuration show the fenced source as code.
 
 ```mermaid
 flowchart TD

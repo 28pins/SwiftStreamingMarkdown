@@ -104,7 +104,7 @@ The renderer targets the subset of CommonMark + GitHub-flavored Markdown that LL
 - [x] `Inline code`
 - [x] Inline links
 - [x] Fenced code blocks with language tag
-- [x] Mermaid diagrams — rendered as interactive diagrams for `mermaid`-tagged fenced code blocks; theme and opt-out via `MermaidConfig` (`withMermaidConfig`, `.disabled`)
+- [x] Mermaid diagrams — opt-in rendering for `mermaid`-tagged fenced code blocks, configured with `MermaidConfig`
 - [x] Block quotes (with nested inlines, lists, and citations)
 - [x] Ordered lists
 - [x] Unordered lists (with nesting)
@@ -124,7 +124,14 @@ The renderer targets the subset of CommonMark + GitHub-flavored Markdown that LL
 - [ ] Container directives (`::: warning … :::`) and admonitions (`!!! note`)
 - [ ] PlantUML diagrams — rendered as fenced code
 
-The bundled `Kitchen Sink` demonstration in the sample app exercises every item above so you can verify the fallback behavior on-device.
+Mermaid rendering is disabled by default. Enable it explicitly in your render configuration:
+
+```swift
+let config = MarkdownRenderConfig.default
+  .withMermaidConfig(MermaidConfig(isEnabled: true))
+```
+
+While a Mermaid fence is changing during a stream, it stays in the standard code block. Once the source has been quiet for 300 milliseconds, parsing and layout run asynchronously. Invalid diagrams remain visible as code.
 
 ### Streaming Performance
 
@@ -182,7 +189,7 @@ SwiftStreamingMarkdown is distributed exclusively as a Swift Package.
 
 ### Binary Size
 
-Integrating `SwiftStreamingMarkdown` adds approximately **1 MB** to your app's App Store download size. The increase comes from the rendering engine and its dependencies (`swift-markdown`, `cmark-gfm`, `iosMath` for LaTeX, `HighlightSwift` for code syntax highlighting) and bundled resources (math font, syntax-highlighting theme). Actual size varies with architecture slices and App Store compression.
+The final App Store download size depends on the features your app uses, linked architecture slices, and App Store compression. Measure an archived build of your app for a release-specific size.
 
 ## Quick start
 

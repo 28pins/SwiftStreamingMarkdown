@@ -3,94 +3,98 @@
 //  Licensed under the MIT License. See LICENSE in the project root for license information.
 //
 
-//
-//  MermaidBlockView.swift
-//  SwiftStreamingMarkdown
-//
-//  Created by Sam Clark on 8/11/26.
-//
-
 import BeautifulMermaid
 import SwiftUI
 
 /// Renders a fenced ` ```mermaid ` code block as a diagram.
 ///
-/// While the source is still streaming in, the block shows the raw code so the
-/// diagram renderer never receives partial source. Once the source has been
-/// stable for `MermaidStreamDebouncer`'s settle window the diagram is rendered,
-/// and if the diagram fails to parse the raw code is shown again.
+/// Streaming source stays in the standard code block until it has been quiet
+/// for 300 milliseconds. Mermaid parsing and layout then run in the dependency's
+/// asynchronous renderer, away from the main actor.
 struct MermaidBlockView: View {
-  @Environment(\.markdownConfig) var config: MarkdownRenderConfig
-  @Environment(\.colorScheme) var colorScheme
+  @Environment(\.markdownConfig) private var config: MarkdownRenderConfig
+  @Environment(\.colorScheme) private var colorScheme
 
-  /// The latest streamed diagram source.
   let code: String
 
-  /// The source committed to the diagram renderer after streaming settled.
-  @State private var settledSource = ""
-  /// The last parse error reported by the diagram renderer, if any.
+  @State private var preparedDiagram: PreparedDiagram?
   @State private var parseError: Error?
-  @State private var debouncer = MermaidStreamDebouncer()
 
-  init(code: String) {
-    self.code = code
+  private var theme: DiagramTheme {
+    config.mermaidConfig.theme.diagramTheme(for: colorScheme)
+  }
 
-    let settledSource = State(initialValue: "")
-    let parseError = State<Error?>(initialValue: nil)
-    let debouncer = MermaidStreamDebouncer()
-    debouncer.onCommit = { source in
-      settledSource.wrappedValue = source
-      parseError.wrappedValue = nil
-    }
-    _settledSource = settledSource
-    _parseError = parseError
-    _debouncer = State(initialValue: debouncer)
+  private var renderRequest: RenderRequest {
+    RenderRequest(source: code, theme: config.mermaidConfig.theme, colorScheme: colorScheme)
   }
 
   var body: some View {
-    content
-      .clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
-      .onAppear {
-        debouncer.schedule(code)
+    Group {
+      if let preparedDiagram, parseError == nil {
+        PreparedMermaidCanvas(diagram: preparedDiagram, theme: theme)
+          .accessibilityElement(children: .ignore)
+          .accessibilityLabel("Mermaid diagram")
+          .accessibilityValue(code)
+      } else {
+        CodeBlockView(language: "mermaid", code: code)
       }
-      .onChange(of: code) { newValue in
-        debouncer.schedule(newValue)
-      }
-      .onDisappear {
-        debouncer.cancel()
-      }
-  }
+    }
+    .task(id: renderRequest) {
+      preparedDiagram = nil
+      parseError = nil
+      guard !code.isEmpty else { return }
 
-  @ViewBuilder
-  private var content: some View {
-    if !code.isEmpty, settledSource == code, parseError == nil {
-      MermaidDiagramView(
-        source: settledSource,
-        theme: config.mermaidConfig.theme.diagramTheme(for: colorScheme),
-        parseError: $parseError
-      )
-    } else {
-      MermaidCodeFallbackView(code: code)
+      do {
+        try await Task.sleep(for: .milliseconds(300))
+        try Task.checkCancellation()
+        let diagram = try await MermaidRenderer.prepareAsync(source: code, theme: theme)
+        try Task.checkCancellation()
+        preparedDiagram = diagram
+      } catch is CancellationError {
+        return
+      } catch {
+        parseError = error
+      }
     }
   }
 }
 
-/// Shows the raw Mermaid source while it is streaming in or when the diagram
-/// failed to parse, matching the readable-fallback behavior used for code.
-private struct MermaidCodeFallbackView: View {
-  @Environment(\.markdownConfig) var config: MarkdownRenderConfig
+private struct RenderRequest: Hashable {
+  let source: String
+  let theme: MermaidConfig.Theme
+  let colorScheme: ColorScheme
+}
 
-  let code: String
+private struct PreparedMermaidCanvas: View {
+  let diagram: PreparedDiagram
+  let theme: DiagramTheme
 
   var body: some View {
-    ScrollView(.horizontal) {
-      Text(code)
-        .font(config.codeBlockConfig.codeTextFonts)
-        .foregroundStyle(config.codeBlockConfig.foregroundColor ?? Color.Static.Stone.Stone350)
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(16)
+    GeometryReader { geometry in
+      Canvas { graphicsContext, size in
+        let bounds = diagram.bounds
+        guard bounds.width > 0, bounds.height > 0, size.width > 0, size.height > 0 else { return }
+        let scale = min(size.width / bounds.width, size.height / bounds.height)
+        let offsetX = (size.width - bounds.width * scale) / 2
+        let offsetY = (size.height - bounds.height * scale) / 2
+
+        // BeautifulMermaid's prepared renderer draws in a top-left coordinate system.
+        graphicsContext.withCGContext { context in
+          context.saveGState()
+          if !theme.transparent {
+            context.setFillColor(theme.background.cgColor)
+            context.fill(CGRect(origin: .zero, size: size))
+          }
+          context.translateBy(x: offsetX, y: offsetY)
+          context.scaleBy(x: scale, y: scale)
+          context.translateBy(x: -bounds.minX, y: -bounds.minY)
+          diagram.render(context, bounds)
+          context.restoreGState()
+        }
+      }
+      .frame(width: geometry.size.width, height: geometry.size.height)
     }
-    .scrollIndicators(.hidden)
-    .background(config.codeBlockConfig.backgroundColor ?? Color.clear)
+    .aspectRatio(diagram.bounds.width / max(diagram.bounds.height, 1), contentMode: .fit)
+    .frame(maxWidth: .infinity)
   }
 }
