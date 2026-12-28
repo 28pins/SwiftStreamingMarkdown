@@ -135,12 +135,10 @@ indirect enum BlockQuoteType: Equatable {
 
   var alertKind: BlockQuoteAlertKind? {
     switch self {
-    case .text(_, let kind):
-      return kind
+    case .text, .block:
+      nil
     case .nested(_, let kind):
-      return kind
-    case .block:
-      return nil
+      kind
     }
   }
 }
