@@ -41,7 +41,8 @@ let package = Package(
       name: "SwiftStreamingMarkdownTests",
       dependencies: [
         "SwiftStreamingMarkdown",
-        .product(name: "SnapshotTesting", package: "swift-snapshot-testing")
+        .product(name: "SnapshotTesting", package: "swift-snapshot-testing"),
+        .product(name: "BeautifulMermaid", package: "beautiful-mermaid-swift")
       ],
       path: "Tests/MarkdownTextTests",
       resources: [
