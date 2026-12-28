@@ -24,10 +24,10 @@ extension BlockQuote: BlockConvertible {
             .joined()
           alertKind = marker.kind
           if !text.isEmpty {
-            finalQuoteTypes.append(.text(text, marker.kind))
+            finalQuoteTypes.append(.text(text, nil))
           }
         } else {
-          finalQuoteTypes.append(.text(inlineContainer.extractPlainText(removeHeading: false), alertKind))
+          finalQuoteTypes.append(.text(inlineContainer.extractPlainText(removeHeading: false), nil))
         }
       } else if let blockQuoteContainer = child as? BlockQuote {
         finalQuoteTypes.append(blockQuoteContainer.quoteTypes(config: config))

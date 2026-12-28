@@ -23,7 +23,8 @@ extension MarkdownRenderConfig {
       blockSpacing: blockSpacing,
       textSelectionConfig: textSelectionConfig,
       thematicBreakColor: thematicBreakColor,
-      blockQuoteAlertStyle: blockQuoteAlertStyle
+      blockQuoteAlertStyle: blockQuoteAlertStyle,
+      imageConfig: imageConfig
     )
   }
 
@@ -43,7 +44,8 @@ extension MarkdownRenderConfig {
       blockSpacing: blockSpacing,
       textSelectionConfig: textSelectionConfig,
       thematicBreakColor: thematicBreakColor,
-      blockQuoteAlertStyle: blockQuoteAlertStyle
+      blockQuoteAlertStyle: blockQuoteAlertStyle,
+      imageConfig: imageConfig
     )
   }
 
@@ -63,7 +65,8 @@ extension MarkdownRenderConfig {
       blockSpacing: blockSpacing,
       textSelectionConfig: textSelectionConfig,
       thematicBreakColor: thematicBreakColor,
-      blockQuoteAlertStyle: blockQuoteAlertStyle
+      blockQuoteAlertStyle: blockQuoteAlertStyle,
+      imageConfig: imageConfig
     )
   }
 
@@ -83,7 +86,8 @@ extension MarkdownRenderConfig {
       blockSpacing: blockSpacing,
       textSelectionConfig: textSelectionConfig,
       thematicBreakColor: thematicBreakColor,
-      blockQuoteAlertStyle: blockQuoteAlertStyle
+      blockQuoteAlertStyle: blockQuoteAlertStyle,
+      imageConfig: imageConfig
     )
   }
 
@@ -103,7 +107,8 @@ extension MarkdownRenderConfig {
       blockSpacing: blockSpacing,
       textSelectionConfig: textSelectionConfig,
       thematicBreakColor: thematicBreakColor,
-      blockQuoteAlertStyle: blockQuoteAlertStyle
+      blockQuoteAlertStyle: blockQuoteAlertStyle,
+      imageConfig: imageConfig
     )
   }
 
@@ -123,7 +128,8 @@ extension MarkdownRenderConfig {
       blockSpacing: blockSpacing,
       textSelectionConfig: textSelectionConfig,
       thematicBreakColor: thematicBreakColor,
-      blockQuoteAlertStyle: blockQuoteAlertStyle
+      blockQuoteAlertStyle: blockQuoteAlertStyle,
+      imageConfig: imageConfig
     )
   }
 
@@ -143,7 +149,8 @@ extension MarkdownRenderConfig {
       blockSpacing: blockSpacing,
       textSelectionConfig: textSelectionConfig,
       thematicBreakColor: thematicBreakColor,
-      blockQuoteAlertStyle: blockQuoteAlertStyle
+      blockQuoteAlertStyle: blockQuoteAlertStyle,
+      imageConfig: imageConfig
     )
   }
 
@@ -164,7 +171,8 @@ extension MarkdownRenderConfig {
       blockSpacing: blockSpacing,
       textSelectionConfig: textSelectionConfig,
       thematicBreakColor: thematicBreakColor,
-      blockQuoteAlertStyle: blockQuoteAlertStyle
+      blockQuoteAlertStyle: blockQuoteAlertStyle,
+      imageConfig: imageConfig
     )
   }
 
@@ -184,7 +192,8 @@ extension MarkdownRenderConfig {
       blockSpacing: value,
       textSelectionConfig: textSelectionConfig,
       thematicBreakColor: thematicBreakColor,
-      blockQuoteAlertStyle: blockQuoteAlertStyle
+      blockQuoteAlertStyle: blockQuoteAlertStyle,
+      imageConfig: imageConfig
     )
   }
 
@@ -204,7 +213,8 @@ extension MarkdownRenderConfig {
       blockSpacing: blockSpacing,
       textSelectionConfig: textSelectionConfig,
       thematicBreakColor: thematicBreakColor,
-      blockQuoteAlertStyle: blockQuoteAlertStyle
+      blockQuoteAlertStyle: blockQuoteAlertStyle,
+      imageConfig: imageConfig
     )
   }
 
@@ -225,7 +235,8 @@ extension MarkdownRenderConfig {
       blockSpacing: blockSpacing,
       textSelectionConfig: value,
       thematicBreakColor: thematicBreakColor,
-      blockQuoteAlertStyle: blockQuoteAlertStyle
+      blockQuoteAlertStyle: blockQuoteAlertStyle,
+      imageConfig: imageConfig
     )
   }
 
@@ -245,7 +256,8 @@ extension MarkdownRenderConfig {
       blockSpacing: blockSpacing,
       textSelectionConfig: textSelectionConfig,
       thematicBreakColor: value,
-      blockQuoteAlertStyle: blockQuoteAlertStyle
+      blockQuoteAlertStyle: blockQuoteAlertStyle,
+      imageConfig: imageConfig
     )
   }
 
@@ -265,7 +277,8 @@ extension MarkdownRenderConfig {
       blockSpacing: blockSpacing,
       textSelectionConfig: textSelectionConfig,
       thematicBreakColor: thematicBreakColor,
-      blockQuoteAlertStyle: value
+      blockQuoteAlertStyle: value,
+      imageConfig: imageConfig
     )
   }
 
@@ -285,7 +298,8 @@ extension MarkdownRenderConfig {
       blockSpacing: blockSpacing,
       textSelectionConfig: textSelectionConfig,
       thematicBreakColor: thematicBreakColor,
-      imageConfig: value
+      imageConfig: value,
+      blockQuoteAlertStyle: blockQuoteAlertStyle
     )
   }
 }
