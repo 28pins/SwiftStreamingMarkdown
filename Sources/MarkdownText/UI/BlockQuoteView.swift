@@ -26,7 +26,12 @@ struct BlockQuoteView: View {
 
 private struct InternalBlockQuoteView: View {
   let item: BlockQuoteType
-	let isForAlertQuote: Bool = false
+  let isForAlertQuote: Bool
+
+  init(item: BlockQuoteType, isForAlertQuote: Bool = false) {
+    self.item = item
+    self.isForAlertQuote = isForAlertQuote
+  }
 
   var body: some View {
     HStack(spacing: 8.0) {
@@ -47,10 +52,12 @@ private struct InternalBlockQuoteView: View {
           .fixedSize(horizontal: false, vertical: true)
         case .nested(let subItems, _):
           ForEach(subItems.indices, id: \.self) { index in
-            InternalBlockQuoteView(item: subItems[index])
+            BlockQuoteView(item: BlockQuoteRenderable(quoteType: subItems[index]))
               .fixedSize(horizontal: false, vertical: true)
           }
           .fixedSize(horizontal: false, vertical: true)
+        case .block(let renderable):
+          SingleBlockView(renderable: renderable)
         }
       }
       .padding(.vertical, 4.0)
@@ -99,7 +106,8 @@ private struct AlertBlockQuoteView<Content: View>: View {
       RoundedRectangle(cornerRadius: 4.0, style: .continuous)
         .foregroundStyle(style.accentColor)
         .frame(width: 4.0)
-			Image(systemName: style.imageName)
+      Image(systemName: style.imageName)
+        .accessibilityLabel("\(kind.rawValue.capitalized) alert")
 				.foregroundStyle(style.accentColor)
 				.padding(.leading, 8.0)
 
@@ -111,13 +119,14 @@ private struct AlertBlockQuoteView<Content: View>: View {
   }
 }
 
-indirect enum BlockQuoteType: Equatable, Hashable {
+indirect enum BlockQuoteType: Equatable {
   case text(String, BlockQuoteAlertKind?)
   case nested([BlockQuoteType], BlockQuoteAlertKind?)
+  case block(MarkdownRenderable)
 
   var isNested: Bool {
     switch self {
-    case .text:
+    case .text, .block:
       false
     case .nested:
       true
@@ -130,6 +139,8 @@ indirect enum BlockQuoteType: Equatable, Hashable {
       return kind
     case .nested(_, let kind):
       return kind
+    case .block:
+      return nil
     }
   }
 }

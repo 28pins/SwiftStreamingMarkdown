@@ -28,6 +28,26 @@ final class BlockQuoteViewSnapshotTests: SnapshotTestCase {
     assert(view)
   }
 
+  func test_note_alert_usesConfiguredStyleAndWrapsNestedAlerts() throws {
+    let style = MarkdownRenderConfig.MarkdownBlockQuoteAlertStyle(
+      accentColor: .purple,
+      backgroundColor: .purple.opacity(0.12),
+      imageName: "sparkles"
+    )
+    let config = MarkdownRenderConfig.default.withBlockQuoteAlertStyle([.note: style])
+    let renderable = BlockQuoteRenderable(quoteType: .nested([
+      .text("A note with a nested alert.", .note),
+      .nested([.text("Nested note content.", .note)], .note)
+    ], .note))
+
+    let view = CanvasView {
+      BlockQuoteView(item: renderable)
+    }
+    .environment(\.markdownConfig, config)
+
+    assert(view)
+  }
+
   func test_l0_l1_quote() throws {
     let renderable = BlockQuoteRenderable(quoteType: .nested([
       .text(TestStrings.l0, nil),

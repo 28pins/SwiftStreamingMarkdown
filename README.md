@@ -113,7 +113,7 @@ The renderer targets the subset of CommonMark + GitHub-flavored Markdown that LL
 - [x] Inline LaTeX math via `\( … \)`
 - [x] Display LaTeX math via `$$ … $$`
 - [x] Inline citation pills
-- [x] GitHub alerts (`> [!NOTE]`) — rendered as block quotes with icon and color
+- [x] GitHub alerts — a standalone `> [!NOTE]` marker styles the quoted content below; markers with same-line text remain ordinary quotes
 
 ### Not yet supported
 

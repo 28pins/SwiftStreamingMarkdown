@@ -142,7 +142,7 @@ Container directives from Markdown-it and GitHub-style alerts are extension synt
 :::
 
 > [!NOTE]
-> GitHub alert syntax is included as another block quote extension.  This should display with a colored bar and icon to the left.
+> GitHub alert syntax uses a standalone marker line and displays a colored bar and icon.
 
 > [!WARNING]
 > Alerts with multiple paragraphs should still wrap and stream without corrupting following content.

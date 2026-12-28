@@ -9,48 +9,68 @@ import SwiftUI
 
 extension BlockQuote: BlockConvertible {
   var quoteTypes: BlockQuoteType {
+    quoteTypes(config: .default)
+  }
+
+  func quoteTypes(config: MarkdownRenderConfig) -> BlockQuoteType {
     var finalQuoteTypes = [BlockQuoteType]()
     var alertKind: BlockQuoteAlertKind?
 
-    for child in children {
+    for (index, child) in children.enumerated() {
       if let inlineContainer = child as? InlineContainer {
-        let text = inlineContainer.extractPlainText(removeHeading: false)
-        if alertKind == nil, let (kind, rest) = Self.parseAlertTag(text) {
-          alertKind = kind
-          if !rest.isEmpty {
-            finalQuoteTypes.append(.text(rest, alertKind))
+        if index == 0, let marker = Self.parseAlertMarker(in: inlineContainer) {
+          let text = marker.content
+            .map { $0.extractPlainText(removeHeading: false) }
+            .joined()
+          alertKind = marker.kind
+          if !text.isEmpty {
+            finalQuoteTypes.append(.text(text, marker.kind))
           }
         } else {
-          finalQuoteTypes.append(.text(text, alertKind))
+          finalQuoteTypes.append(.text(inlineContainer.extractPlainText(removeHeading: false), alertKind))
         }
       } else if let blockQuoteContainer = child as? BlockQuote {
-        finalQuoteTypes.append(blockQuoteContainer.quoteTypes)
+        finalQuoteTypes.append(blockQuoteContainer.quoteTypes(config: config))
+      } else if let block = child as? BlockConvertible {
+        finalQuoteTypes.append(.block(block.convert(attributeContainer: NSAttributeContainer(), config: config)))
       }
     }
 
     return .nested(finalQuoteTypes, alertKind)
   }
 
-  /// Recognizes a leading GitHub-style `[!KIND]` alert marker, returning the
-  /// parsed kind and the remaining text with the marker stripped.
-  static func parseAlertTag(_ text: String) -> (kind: BlockQuoteAlertKind, rest: String)? {
-    guard text.hasPrefix("[!"),
-      let close = text.firstIndex(of: "]"),
-      close > text.index(text.startIndex, offsetBy: 2),
-      let kind = BlockQuoteAlertKind(rawValue: String(text[text.index(text.startIndex, offsetBy: 2)..<close]).lowercased())
+  /// Recognizes a GitHub alert marker only when it is a standalone text node
+  /// at the beginning of the quote. A following line break is consumed so the
+  /// alert body doesn't start with an extra newline.
+  static func parseAlertMarker(in inlineContainer: InlineContainer) -> (kind: BlockQuoteAlertKind, content: [Markup])? {
+    let children = Array(inlineContainer.children)
+    guard let text = children.first as? Markdown.Text,
+      let kind = parseAlertTag(text.string)
     else {
       return nil
     }
 
-    var rest = String(text[text.index(after: close)...])
-    if rest.hasPrefix(" ") {
-      rest.removeFirst()
+    let remainder = Array(children.dropFirst())
+    if remainder.isEmpty {
+      return (kind, [])
     }
-    return (kind, rest)
+    guard remainder.first is Markdown.SoftBreak || remainder.first is Markdown.LineBreak else {
+      return nil
+    }
+    return (kind, Array(remainder.dropFirst()))
+  }
+
+  private static func parseAlertTag(_ text: String) -> BlockQuoteAlertKind? {
+    guard text.hasPrefix("[!"), text.last == "]",
+      let kind = BlockQuoteAlertKind(rawValue: String(text.dropFirst(2).dropLast()).lowercased())
+    else {
+      return nil
+    }
+    return kind
   }
 
   func convert(attributeContainer: NSAttributeContainer, config: MarkdownRenderConfig) -> MarkdownRenderable {
-    .blockQuote(id: id, item: .init(quoteType: quoteTypes))
+    .blockQuote(id: id, item: .init(quoteType: quoteTypes(config: config)))
   }
 }
 

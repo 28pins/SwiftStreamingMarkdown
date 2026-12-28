@@ -66,48 +66,99 @@ afterafterafterafterafterafter
     XCTAssertFalse(parsed.speculativeRewritten)
   }
 
-  /// Tests that a GitHub-style `[!KIND]` block-quote alert is detected and its
-  /// marker stripped from the rendered text.
-  func testBlockQuoteAlertParsing() async throws {
+  /// GitHub alert markers are standalone first lines, and later paragraphs
+  /// inherit the alert kind without retaining a leading break.
+  func testBlockQuoteAlertParsing() async {
     let markdown = """
-    > [!NOTE] This is a note.
+    > [!NOTE]
+    > First paragraph.
+    >
+    > Second paragraph.
     """
 
-    let document = await parser.parse(text: markdown)
-    guard let blockQuote = document.children.compactMap({ $0 as? BlockQuote }).first else {
+    guard let blockQuote = await blockQuote(in: markdown) else {
       XCTFail("Expected to find a BlockQuote in the parsed markdown")
       return
     }
 
-    let quoteTypes = blockQuote.quoteTypes
-    guard case .nested(let subItems, let kind) = quoteTypes else {
-      XCTFail("Expected nested quote types")
+    XCTAssertEqual(
+      blockQuote.quoteTypes,
+      .nested([.text("First paragraph.", .note), .text("Second paragraph.", .note)], .note)
+    )
+  }
+
+  func testBlockQuoteAlertHardBreakDoesNotPrefixBodyWithNewline() async {
+    let markdown = "> [!NOTE]  \n> Body."
+
+    guard let blockQuote = await blockQuote(in: markdown) else {
+      XCTFail("Expected to find a BlockQuote in the parsed markdown")
       return
     }
-    XCTAssertEqual(kind, .note)
 
-    let text = subItems.flatMap { type -> [String] in
-      if case .text(let string, _) = type {
-        return [string]
+    XCTAssertEqual(blockQuote.quoteTypes, .nested([.text("Body.", .note)], .note))
+  }
+
+  func testBlockQuoteAlertRequiresStandaloneLeadingTextNode() async {
+    let examples = [
+      "> Intro.\n>\n> [!NOTE]",
+      "> [!NOTE] Tail",
+      "> [!NOTE](https://example.com)",
+      "> `[!NOTE]`",
+      "> ![!NOTE](https://example.com/image.png)"
+    ]
+
+    for markdown in examples {
+      guard let blockQuote = await blockQuote(in: markdown) else {
+        XCTFail("Expected to find a BlockQuote for: \(markdown)")
+        continue
       }
-      return []
-    }.joined(separator: "\n")
-    XCTAssertTrue(text.contains("This is a note."), "Alert text should be preserved. Got: '\(text)'")
-    XCTAssertFalse(text.contains("[!NOTE]"), "Alert marker should be stripped. Got: '\(text)'")
+      XCTAssertNil(blockQuote.quoteTypes.alertKind, "Unexpected alert for: \(markdown)")
+    }
+  }
+
+  func testAlertQuoteKeepsListsCodeAndTables() async {
+    let markdown = """
+    > [!WARNING]
+    >
+    > - Alert bullet
+    >
+    > ```swift
+    > let value = 1
+    > ```
+    >
+    > | First | Second |
+    > | --- | --- |
+    > | one | two |
+    """
+
+    guard let blockQuote = await blockQuote(in: markdown),
+      case .nested(let children, .warning) = blockQuote.quoteTypes(config: .default)
+    else {
+      XCTFail("Expected a warning alert")
+      return
+    }
+
+    XCTAssertTrue(children.contains { if case .block(.unorderedList) = $0 { true } else { false } })
+    XCTAssertTrue(children.contains { if case .block(.codeBlock) = $0 { true } else { false } })
+    XCTAssertTrue(children.contains { if case .block(.table) = $0 { true } else { false } })
   }
 
   /// Tests that a block quote without an alert marker renders as a plain quote.
-  func testBlockQuoteWithoutAlertMarkerIsPlain() async throws {
+  func testBlockQuoteWithoutAlertMarkerIsPlain() async {
     let markdown = """
     > Just a plain quote.
     """
 
-    let document = await parser.parse(text: markdown)
-    guard let blockQuote = document.children.compactMap({ $0 as? BlockQuote }).first else {
+    guard let blockQuote = await blockQuote(in: markdown) else {
       XCTFail("Expected to find a BlockQuote in the parsed markdown")
       return
     }
 
     XCTAssertNil(blockQuote.quoteTypes.alertKind)
+  }
+
+  private func blockQuote(in markdown: String) async -> BlockQuote? {
+    let document = await parser.parse(text: markdown, option: .init(speculativeRewrite: false)).document
+    return document.children.compactMap { $0 as? BlockQuote }.first
   }
 }

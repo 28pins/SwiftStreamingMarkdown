@@ -103,14 +103,14 @@ public struct MarkdownRenderConfig: Hashable, Sendable {
     public let accentColor: Color
     /// Fill color behind the alert content.
     public let backgroundColor: Color
-		/// SF Symbols icon name
-		public let imageName: String
+    /// SF Symbols image name displayed beside the alert content.
+    public let imageName: String
 
-    /// Create an alert style with the supplied accent and background colors.
-		public init(accentColor: Color, backgroundColor: Color, imageName: String) {
+    /// Create an alert style with the supplied accent, background colors, and image name.
+    public init(accentColor: Color, backgroundColor: Color, imageName: String) {
       self.accentColor = accentColor
       self.backgroundColor = backgroundColor
-			self.imageName = imageName
+      self.imageName = imageName
     }
 
     /// A neutral fallback used when a kind is missing from the style map.
