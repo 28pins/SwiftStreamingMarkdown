@@ -5,6 +5,9 @@
 
 import BeautifulMermaid
 import SwiftUI
+#if canImport(UIKit)
+import UIKit
+#endif
 
 /// Renders a fenced ` ```mermaid ` code block as a diagram.
 ///
@@ -65,7 +68,7 @@ private struct RenderRequest: Hashable {
   let colorScheme: ColorScheme
 }
 
-private struct PreparedMermaidCanvas: View {
+struct PreparedMermaidCanvas: View {
   let diagram: PreparedDiagram
   let theme: DiagramTheme
 
@@ -88,7 +91,13 @@ private struct PreparedMermaidCanvas: View {
           context.translateBy(x: offsetX, y: offsetY)
           context.scaleBy(x: scale, y: scale)
           context.translateBy(x: -bounds.minX, y: -bounds.minY)
+          #if canImport(UIKit)
+          UIGraphicsPushContext(context)
+          #endif
           diagram.render(context, bounds)
+          #if canImport(UIKit)
+          UIGraphicsPopContext()
+          #endif
           context.restoreGState()
         }
       }
