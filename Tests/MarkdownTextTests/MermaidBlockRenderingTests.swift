@@ -28,12 +28,15 @@ final class MermaidBlockRenderingTests: XCTestCase {
   }
 
   func test_mermaid_fenced_block_renders_as_mermaid_view() async {
-    let renderables = await renderables(for: """
-    ```mermaid
-    graph TD
-      A --> B
-    ```
-    """)
+    let renderables = await renderables(
+      for: """
+      ```mermaid
+      graph TD
+        A --> B
+      ```
+      """,
+      config: MarkdownRenderConfig.default.withMermaidConfig(.init(isEnabled: true))
+    )
 
     XCTAssertEqual(renderables.count, 1)
     guard case .mermaidView(_, let code) = renderables[0] else {
@@ -43,12 +46,15 @@ final class MermaidBlockRenderingTests: XCTestCase {
   }
 
   func test_mermaid_language_tag_is_case_insensitive() async {
-    let renderables = await renderables(for: """
-    ```MERMAID
-    graph LR
-      A --> B
-    ```
-    """)
+    let renderables = await renderables(
+      for: """
+      ```MERMAID
+      graph LR
+        A --> B
+      ```
+      """,
+      config: MarkdownRenderConfig.default.withMermaidConfig(.init(isEnabled: true))
+    )
 
     XCTAssertEqual(renderables.count, 1)
     guard case .mermaidView = renderables[0] else {
@@ -69,6 +75,21 @@ final class MermaidBlockRenderingTests: XCTestCase {
     }
     XCTAssertEqual(language, "swift")
     XCTAssertEqual(code, "let x = 1\n")
+  }
+
+  func test_default_mermaid_config_falls_back_to_code_block() async {
+    let renderables = await renderables(for: """
+    ```mermaid
+    graph TD
+      A --> B
+    ```
+    """)
+
+    XCTAssertEqual(renderables.count, 1)
+    guard case .codeBlock(_, let language, _) = renderables[0] else {
+      return XCTFail("Expected default Mermaid configuration to preserve the code block")
+    }
+    XCTAssertEqual(language, "mermaid")
   }
 
   func test_disabled_mermaid_config_falls_back_to_code_block() async {
