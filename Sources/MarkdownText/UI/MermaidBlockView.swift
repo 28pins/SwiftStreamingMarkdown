@@ -23,6 +23,11 @@ struct MermaidBlockView: View {
 
   @StateObject private var renderState = MermaidBlockRenderState()
 
+  init(code: String, renderState: MermaidBlockRenderState? = nil) {
+    self.code = code
+    _renderState = StateObject(wrappedValue: renderState ?? MermaidBlockRenderState())
+  }
+
   private var theme: DiagramTheme {
     config.mermaidConfig.theme.diagramTheme(for: colorScheme)
   }

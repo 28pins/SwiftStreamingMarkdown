@@ -5,7 +5,11 @@
 
 import BeautifulMermaid
 @testable import SwiftStreamingMarkdown
+import SwiftUI
 import XCTest
+#if canImport(UIKit)
+import UIKit
+#endif
 
 @MainActor
 final class MermaidBlockRenderStateTests: XCTestCase {
@@ -59,4 +63,28 @@ final class MermaidBlockRenderStateTests: XCTestCase {
     XCTAssertEqual(state.preparedTheme, dark)
     XCTAssertNil(state.parseError)
   }
+
+  #if canImport(UIKit)
+  func test_view_task_prepares_diagram_after_debounce() async {
+    let state = MermaidBlockRenderState()
+    let view = MermaidBlockView(code: source, renderState: state)
+    let prepared = expectation(description: "MermaidBlockView prepared its diagram")
+    let observation = state.$preparedDiagram.sink { diagram in
+      if diagram != nil {
+        prepared.fulfill()
+      }
+    }
+
+    let host = UIHostingController(rootView: view)
+    let window = UIWindow(frame: CGRect(x: 0, y: 0, width: 390, height: 844))
+    window.rootViewController = host
+    window.makeKeyAndVisible()
+
+    await fulfillment(of: [prepared], timeout: 5)
+    XCTAssertNotNil(state.preparedTheme)
+    XCTAssertNil(state.parseError)
+    observation.cancel()
+    window.isHidden = true
+  }
+  #endif
 }
