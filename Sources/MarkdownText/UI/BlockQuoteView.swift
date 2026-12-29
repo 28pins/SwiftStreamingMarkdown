@@ -107,7 +107,7 @@ private struct AlertBlockQuoteView<Content: View>: View {
         .foregroundStyle(style.accentColor)
         .frame(width: 4.0)
       Image(systemName: style.imageName)
-        .accessibilityLabel("\(kind.rawValue.capitalized) alert")
+        .accessibilityLabel(Text(String.blockQuoteAlertLabel(kind: kind)))
 				.foregroundStyle(style.accentColor)
 				.padding(.leading, 8.0)
 

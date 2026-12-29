@@ -455,6 +455,1374 @@
         }
       }
     },
+  "a11y_block_quote_alert": {
+    "comment": "Accessibility label identifying a GitHub-style block quote alert",
+    "extractionState": "manual",
+    "localizations": {
+      "ar": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "تنبيه"
+        }
+      },
+      "ca": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Alerta"
+        }
+      },
+      "cs": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Upozornění"
+        }
+      },
+      "da": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Advarsel"
+        }
+      },
+      "de": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Warnung"
+        }
+      },
+      "el": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Ειδοποίηση"
+        }
+      },
+      "en": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Alert"
+        }
+      },
+      "en-GB": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Alert"
+        }
+      },
+      "es": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Alerta"
+        }
+      },
+      "es-MX": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Alerta"
+        }
+      },
+      "fi": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Hälytys"
+        }
+      },
+      "fr": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Alerte"
+        }
+      },
+      "fr-CA": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Alerte"
+        }
+      },
+      "he": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "התראה"
+        }
+      },
+      "hi": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "चेतावनी"
+        }
+      },
+      "hr": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Upozorenje"
+        }
+      },
+      "hu": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Figyelmeztetés"
+        }
+      },
+      "id": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Peringatan"
+        }
+      },
+      "it": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Avviso"
+        }
+      },
+      "ja": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "アラート"
+        }
+      },
+      "ko": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "알림"
+        }
+      },
+      "ms": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Amaran"
+        }
+      },
+      "nb": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Varsel"
+        }
+      },
+      "nl": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Waarschuwing"
+        }
+      },
+      "pl": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Alert"
+        }
+      },
+      "pt-BR": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Alerta"
+        }
+      },
+      "pt-PT": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Alerta"
+        }
+      },
+      "ro": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Alertă"
+        }
+      },
+      "ru": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Предупреждение"
+        }
+      },
+      "sk": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Upozornenie"
+        }
+      },
+      "sv": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Varning"
+        }
+      },
+      "th": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "การแจ้งเตือน"
+        }
+      },
+      "tr": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Uyarı"
+        }
+      },
+      "uk": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Попередження"
+        }
+      },
+      "vi": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Cảnh báo"
+        }
+      },
+      "zh-Hans": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "提醒"
+        }
+      },
+      "zh-Hant": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "提醒"
+        }
+      }
+    }
+  },
+  "a11y_block_quote_alert_note": {
+    "comment": "Accessibility label identifying the type of a GitHub-style block quote alert",
+    "extractionState": "manual",
+    "localizations": {
+      "ar": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "تنبيه ملاحظة"
+        }
+      },
+      "ca": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Alerta: nota"
+        }
+      },
+      "cs": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Upozornění: poznámka"
+        }
+      },
+      "da": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Advarsel: note"
+        }
+      },
+      "de": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Hinweis: Notiz"
+        }
+      },
+      "el": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Ειδοποίηση: σημείωση"
+        }
+      },
+      "en": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Note alert"
+        }
+      },
+      "en-GB": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Note alert"
+        }
+      },
+      "es": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Alerta: nota"
+        }
+      },
+      "es-MX": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Alerta: nota"
+        }
+      },
+      "fi": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Hälytys: huomautus"
+        }
+      },
+      "fr": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Alerte: note"
+        }
+      },
+      "fr-CA": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Alerte: note"
+        }
+      },
+      "he": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "התראה: הערה"
+        }
+      },
+      "hi": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "चेतावनी: नोट"
+        }
+      },
+      "hr": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Upozorenje: napomena"
+        }
+      },
+      "hu": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Figyelmeztetés: megjegyzés"
+        }
+      },
+      "id": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Peringatan: catatan"
+        }
+      },
+      "it": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Avviso: nota"
+        }
+      },
+      "ja": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "アラート：注記"
+        }
+      },
+      "ko": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "알림：참고"
+        }
+      },
+      "ms": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Amaran: nota"
+        }
+      },
+      "nb": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Varsel: merknad"
+        }
+      },
+      "nl": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Melding: opmerking"
+        }
+      },
+      "pl": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Alert: uwaga"
+        }
+      },
+      "pt-BR": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Alerta: nota"
+        }
+      },
+      "pt-PT": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Alerta: nota"
+        }
+      },
+      "ro": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Alertă: notă"
+        }
+      },
+      "ru": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Оповещение: заметка"
+        }
+      },
+      "sk": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Upozornenie: poznámka"
+        }
+      },
+      "sv": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Varning: anteckning"
+        }
+      },
+      "th": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "การแจ้งเตือน：หมายเหตุ"
+        }
+      },
+      "tr": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Uyarı: not"
+        }
+      },
+      "uk": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Сповіщення: примітка"
+        }
+      },
+      "vi": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Cảnh báo: ghi chú"
+        }
+      },
+      "zh-Hans": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "提醒：备注"
+        }
+      },
+      "zh-Hant": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "提醒：註記"
+        }
+      }
+    }
+  },
+  "a11y_block_quote_alert_tip": {
+    "comment": "Accessibility label identifying the type of a GitHub-style block quote alert",
+    "extractionState": "manual",
+    "localizations": {
+      "ar": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "تنبيه نصيحة"
+        }
+      },
+      "ca": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Alerta: consell"
+        }
+      },
+      "cs": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Upozornění: tip"
+        }
+      },
+      "da": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Advarsel: tip"
+        }
+      },
+      "de": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Hinweis: Tipp"
+        }
+      },
+      "el": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Ειδοποίηση: συμβουλή"
+        }
+      },
+      "en": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Tip alert"
+        }
+      },
+      "en-GB": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Tip alert"
+        }
+      },
+      "es": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Alerta: consejo"
+        }
+      },
+      "es-MX": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Alerta: consejo"
+        }
+      },
+      "fi": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Hälytys: vinkki"
+        }
+      },
+      "fr": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Alerte: conseil"
+        }
+      },
+      "fr-CA": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Alerte: conseil"
+        }
+      },
+      "he": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "התראה: טיפ"
+        }
+      },
+      "hi": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "चेतावनी: सुझाव"
+        }
+      },
+      "hr": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Upozorenje: savjet"
+        }
+      },
+      "hu": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Figyelmeztetés: tipp"
+        }
+      },
+      "id": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Peringatan: tips"
+        }
+      },
+      "it": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Avviso: suggerimento"
+        }
+      },
+      "ja": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "アラート：ヒント"
+        }
+      },
+      "ko": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "알림：팁"
+        }
+      },
+      "ms": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Amaran: petua"
+        }
+      },
+      "nb": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Varsel: tips"
+        }
+      },
+      "nl": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Melding: tip"
+        }
+      },
+      "pl": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Alert: wskazówka"
+        }
+      },
+      "pt-BR": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Alerta: dica"
+        }
+      },
+      "pt-PT": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Alerta: dica"
+        }
+      },
+      "ro": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Alertă: sfat"
+        }
+      },
+      "ru": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Оповещение: совет"
+        }
+      },
+      "sk": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Upozornenie: tip"
+        }
+      },
+      "sv": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Varning: tips"
+        }
+      },
+      "th": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "การแจ้งเตือน：เคล็ดลับ"
+        }
+      },
+      "tr": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Uyarı: ipucu"
+        }
+      },
+      "uk": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Сповіщення: порада"
+        }
+      },
+      "vi": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Cảnh báo: mẹo"
+        }
+      },
+      "zh-Hans": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "提醒：提示"
+        }
+      },
+      "zh-Hant": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "提醒：提示"
+        }
+      }
+    }
+  },
+  "a11y_block_quote_alert_important": {
+    "comment": "Accessibility label identifying the type of a GitHub-style block quote alert",
+    "extractionState": "manual",
+    "localizations": {
+      "ar": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "تنبيه مهم"
+        }
+      },
+      "ca": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Alerta: important"
+        }
+      },
+      "cs": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Upozornění: důležité"
+        }
+      },
+      "da": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Advarsel: vigtigt"
+        }
+      },
+      "de": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Hinweis: Wichtig"
+        }
+      },
+      "el": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Ειδοποίηση: σημαντικό"
+        }
+      },
+      "en": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Important alert"
+        }
+      },
+      "en-GB": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Important alert"
+        }
+      },
+      "es": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Alerta: importante"
+        }
+      },
+      "es-MX": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Alerta: importante"
+        }
+      },
+      "fi": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Hälytys: tärkeää"
+        }
+      },
+      "fr": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Alerte: important"
+        }
+      },
+      "fr-CA": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Alerte: important"
+        }
+      },
+      "he": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "התראה: חשוב"
+        }
+      },
+      "hi": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "चेतावनी: महत्वपूर्ण"
+        }
+      },
+      "hr": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Upozorenje: važno"
+        }
+      },
+      "hu": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Figyelmeztetés: fontos"
+        }
+      },
+      "id": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Peringatan: penting"
+        }
+      },
+      "it": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Avviso: importante"
+        }
+      },
+      "ja": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "アラート：重要"
+        }
+      },
+      "ko": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "알림：중요"
+        }
+      },
+      "ms": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Amaran: penting"
+        }
+      },
+      "nb": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Varsel: viktig"
+        }
+      },
+      "nl": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Melding: belangrijk"
+        }
+      },
+      "pl": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Alert: ważne"
+        }
+      },
+      "pt-BR": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Alerta: importante"
+        }
+      },
+      "pt-PT": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Alerta: importante"
+        }
+      },
+      "ro": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Alertă: important"
+        }
+      },
+      "ru": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Оповещение: важно"
+        }
+      },
+      "sk": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Upozornenie: dôležité"
+        }
+      },
+      "sv": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Varning: viktigt"
+        }
+      },
+      "th": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "การแจ้งเตือน：สำคัญ"
+        }
+      },
+      "tr": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Uyarı: önemli"
+        }
+      },
+      "uk": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Сповіщення: важливо"
+        }
+      },
+      "vi": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Cảnh báo: quan trọng"
+        }
+      },
+      "zh-Hans": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "提醒：重要"
+        }
+      },
+      "zh-Hant": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "提醒：重要"
+        }
+      }
+    }
+  },
+  "a11y_block_quote_alert_warning": {
+    "comment": "Accessibility label identifying the type of a GitHub-style block quote alert",
+    "extractionState": "manual",
+    "localizations": {
+      "ar": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "تنبيه تحذير"
+        }
+      },
+      "ca": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Alerta: advertència"
+        }
+      },
+      "cs": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Upozornění: varování"
+        }
+      },
+      "da": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Advarsel: advarsel"
+        }
+      },
+      "de": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Hinweis: Warnung"
+        }
+      },
+      "el": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Ειδοποίηση: προειδοποίηση"
+        }
+      },
+      "en": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Warning alert"
+        }
+      },
+      "en-GB": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Warning alert"
+        }
+      },
+      "es": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Alerta: advertencia"
+        }
+      },
+      "es-MX": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Alerta: advertencia"
+        }
+      },
+      "fi": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Hälytys: varoitus"
+        }
+      },
+      "fr": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Alerte: avertissement"
+        }
+      },
+      "fr-CA": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Alerte: avertissement"
+        }
+      },
+      "he": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "התראה: אזהרה"
+        }
+      },
+      "hi": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "चेतावनी: चेतावनी"
+        }
+      },
+      "hr": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Upozorenje: upozorenje"
+        }
+      },
+      "hu": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Figyelmeztetés: figyelmeztetés"
+        }
+      },
+      "id": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Peringatan: peringatan"
+        }
+      },
+      "it": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Avviso: avvertimento"
+        }
+      },
+      "ja": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "アラート：警告"
+        }
+      },
+      "ko": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "알림：경고"
+        }
+      },
+      "ms": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Amaran: amaran"
+        }
+      },
+      "nb": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Varsel: advarsel"
+        }
+      },
+      "nl": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Melding: waarschuwing"
+        }
+      },
+      "pl": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Alert: ostrzeżenie"
+        }
+      },
+      "pt-BR": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Alerta: aviso"
+        }
+      },
+      "pt-PT": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Alerta: aviso"
+        }
+      },
+      "ro": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Alertă: avertisment"
+        }
+      },
+      "ru": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Оповещение: предупреждение"
+        }
+      },
+      "sk": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Upozornenie: varovanie"
+        }
+      },
+      "sv": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Varning: varning"
+        }
+      },
+      "th": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "การแจ้งเตือน：คำเตือน"
+        }
+      },
+      "tr": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Uyarı: uyarı"
+        }
+      },
+      "uk": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Сповіщення: попередження"
+        }
+      },
+      "vi": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Cảnh báo: cảnh báo"
+        }
+      },
+      "zh-Hans": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "提醒：警告"
+        }
+      },
+      "zh-Hant": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "提醒：警告"
+        }
+      }
+    }
+  },
+  "a11y_block_quote_alert_caution": {
+    "comment": "Accessibility label identifying the type of a GitHub-style block quote alert",
+    "extractionState": "manual",
+    "localizations": {
+      "ar": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "تنبيه حذر"
+        }
+      },
+      "ca": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Alerta: precaució"
+        }
+      },
+      "cs": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Upozornění: opatrnost"
+        }
+      },
+      "da": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Advarsel: forsigtig"
+        }
+      },
+      "de": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Hinweis: Vorsicht"
+        }
+      },
+      "el": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Ειδοποίηση: προσοχή"
+        }
+      },
+      "en": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Caution alert"
+        }
+      },
+      "en-GB": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Caution alert"
+        }
+      },
+      "es": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Alerta: precaución"
+        }
+      },
+      "es-MX": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Alerta: precaución"
+        }
+      },
+      "fi": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Hälytys: varovaisuus"
+        }
+      },
+      "fr": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Alerte: attention"
+        }
+      },
+      "fr-CA": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Alerte: attention"
+        }
+      },
+      "he": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "התראה: זהירות"
+        }
+      },
+      "hi": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "चेतावनी: सावधानी"
+        }
+      },
+      "hr": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Upozorenje: oprez"
+        }
+      },
+      "hu": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Figyelmeztetés: óvatosság"
+        }
+      },
+      "id": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Peringatan: hati-hati"
+        }
+      },
+      "it": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Avviso: attenzione"
+        }
+      },
+      "ja": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "アラート：注意"
+        }
+      },
+      "ko": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "알림：주의"
+        }
+      },
+      "ms": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Amaran: berhati-hati"
+        }
+      },
+      "nb": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Varsel: vær forsiktig"
+        }
+      },
+      "nl": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Melding: let op"
+        }
+      },
+      "pl": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Alert: ostrożnie"
+        }
+      },
+      "pt-BR": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Alerta: cuidado"
+        }
+      },
+      "pt-PT": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Alerta: cuidado"
+        }
+      },
+      "ro": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Alertă: atenție"
+        }
+      },
+      "ru": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Оповещение: осторожно"
+        }
+      },
+      "sk": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Upozornenie: opatrnosť"
+        }
+      },
+      "sv": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Varning: försiktighet"
+        }
+      },
+      "th": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "การแจ้งเตือน：ข้อควรระวัง"
+        }
+      },
+      "tr": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Uyarı: dikkat"
+        }
+      },
+      "uk": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Сповіщення: обережно"
+        }
+      },
+      "vi": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Cảnh báo: thận trọng"
+        }
+      },
+      "zh-Hans": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "提醒：注意"
+        }
+      },
+      "zh-Hant": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "提醒：注意"
+        }
+      }
+    }
+  },
     "a11y_image": {
       "comment": "Accessibility label for a block image that has no alt text",
       "extractionState": "manual",

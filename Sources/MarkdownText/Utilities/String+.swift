@@ -103,6 +103,16 @@ extension String {
     comment: "Accessibility label for the button that dismisses the fullscreen image viewer"
   )
 
+  static func blockQuoteAlertLabel(kind: BlockQuoteAlertKind) -> String {
+    let key = "a11y_block_quote_alert_\(kind.rawValue)"
+    return NSLocalizedString(
+      key,
+      bundle: .module,
+      value: "\(kind.rawValue.capitalized) alert",
+      comment: "Accessibility label identifying the type of a GitHub-style block quote alert"
+    )
+  }
+
 }
 
 extension Markdown.Document {
