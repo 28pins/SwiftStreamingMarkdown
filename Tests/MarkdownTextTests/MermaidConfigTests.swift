@@ -9,7 +9,7 @@ import XCTest
 
 final class MermaidConfigTests: XCTestCase {
 
-  func test_default_config_is_enabled_with_auto_theme() {
+  func test_mermaid_is_disabled_by_default_with_auto_theme() {
     XCTAssertFalse(MermaidConfig.default.isEnabled)
     XCTAssertEqual(MermaidConfig.default.theme, .auto)
   }
@@ -41,5 +41,14 @@ final class MermaidConfigTests: XCTestCase {
     XCTAssertEqual(updated.mermaidConfig, .init(theme: .dracula, isEnabled: true))
     XCTAssertEqual(updated.blockQuoteStyle, base.blockQuoteStyle)
     XCTAssertFalse(updated.shouldAnimateText)
+  }
+
+  func test_with_code_block_config_preserves_mermaid_config() {
+    let mermaid = MermaidConfig(theme: .dracula, isEnabled: true)
+    let updated = MarkdownRenderConfig.default
+      .withMermaidConfig(mermaid)
+      .withCodeBlockConfig(value: .default)
+
+    XCTAssertEqual(updated.mermaidConfig, mermaid)
   }
 }

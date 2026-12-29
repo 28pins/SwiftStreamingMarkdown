@@ -20,11 +20,11 @@ extension MarkdownRenderConfig {
       textContextMenu: textContextMenu,
       citationConfig: citationConfig,
       codeBlockConfig: codeBlockConfig,
-      mermaidConfig: mermaidConfig,
       blockSpacing: blockSpacing,
       textSelectionConfig: textSelectionConfig,
       thematicBreakColor: thematicBreakColor,
-      imageConfig: imageConfig
+      imageConfig: imageConfig,
+      mermaidConfig: mermaidConfig
     )
   }
 
@@ -41,11 +41,11 @@ extension MarkdownRenderConfig {
       textContextMenu: textContextMenu,
       citationConfig: citationConfig,
       codeBlockConfig: codeBlockConfig,
-      mermaidConfig: mermaidConfig,
       blockSpacing: blockSpacing,
       textSelectionConfig: textSelectionConfig,
       thematicBreakColor: thematicBreakColor,
-      imageConfig: imageConfig
+      imageConfig: imageConfig,
+      mermaidConfig: mermaidConfig
     )
   }
 
@@ -62,11 +62,11 @@ extension MarkdownRenderConfig {
       textContextMenu: textContextMenu,
       citationConfig: citationConfig,
       codeBlockConfig: codeBlockConfig,
-      mermaidConfig: mermaidConfig,
       blockSpacing: blockSpacing,
       textSelectionConfig: textSelectionConfig,
       thematicBreakColor: thematicBreakColor,
-      imageConfig: imageConfig
+      imageConfig: imageConfig,
+      mermaidConfig: mermaidConfig
     )
   }
 
@@ -83,11 +83,11 @@ extension MarkdownRenderConfig {
       textContextMenu: textContextMenu,
       citationConfig: citationConfig,
       codeBlockConfig: codeBlockConfig,
-      mermaidConfig: mermaidConfig,
       blockSpacing: blockSpacing,
       textSelectionConfig: textSelectionConfig,
       thematicBreakColor: thematicBreakColor,
-      imageConfig: imageConfig
+      imageConfig: imageConfig,
+      mermaidConfig: mermaidConfig
     )
   }
 
@@ -104,11 +104,11 @@ extension MarkdownRenderConfig {
       textContextMenu: textContextMenu,
       citationConfig: citationConfig,
       codeBlockConfig: codeBlockConfig,
-      mermaidConfig: mermaidConfig,
       blockSpacing: blockSpacing,
       textSelectionConfig: textSelectionConfig,
       thematicBreakColor: thematicBreakColor,
-      imageConfig: imageConfig
+      imageConfig: imageConfig,
+      mermaidConfig: mermaidConfig
     )
   }
 
@@ -125,11 +125,11 @@ extension MarkdownRenderConfig {
       textContextMenu: textContextMenu,
       citationConfig: citationConfig,
       codeBlockConfig: codeBlockConfig,
-      mermaidConfig: mermaidConfig,
       blockSpacing: blockSpacing,
       textSelectionConfig: textSelectionConfig,
       thematicBreakColor: thematicBreakColor,
-      imageConfig: imageConfig
+      imageConfig: imageConfig,
+      mermaidConfig: mermaidConfig
     )
   }
 
@@ -146,11 +146,11 @@ extension MarkdownRenderConfig {
       textContextMenu: textContextMenu,
       citationConfig: citationConfig,
       codeBlockConfig: codeBlockConfig,
-      mermaidConfig: mermaidConfig,
       blockSpacing: blockSpacing,
       textSelectionConfig: textSelectionConfig,
       thematicBreakColor: thematicBreakColor,
-      imageConfig: imageConfig
+      imageConfig: imageConfig,
+      mermaidConfig: mermaidConfig
     )
   }
 
@@ -168,11 +168,11 @@ extension MarkdownRenderConfig {
       textContextMenu: value,
       citationConfig: citationConfig,
       codeBlockConfig: codeBlockConfig,
-      mermaidConfig: mermaidConfig,
       blockSpacing: blockSpacing,
       textSelectionConfig: textSelectionConfig,
       thematicBreakColor: thematicBreakColor,
-      imageConfig: imageConfig
+      imageConfig: imageConfig,
+      mermaidConfig: mermaidConfig
     )
   }
 
@@ -189,11 +189,11 @@ extension MarkdownRenderConfig {
       textContextMenu: textContextMenu,
       citationConfig: citationConfig,
       codeBlockConfig: codeBlockConfig,
-      mermaidConfig: mermaidConfig,
       blockSpacing: value,
       textSelectionConfig: textSelectionConfig,
       thematicBreakColor: thematicBreakColor,
-      imageConfig: imageConfig
+      imageConfig: imageConfig,
+      mermaidConfig: mermaidConfig
     )
   }
 
@@ -232,11 +232,11 @@ extension MarkdownRenderConfig {
       textContextMenu: textContextMenu,
       citationConfig: citationConfig,
       codeBlockConfig: codeBlockConfig,
-      mermaidConfig: mermaidConfig,
       blockSpacing: blockSpacing,
       textSelectionConfig: value,
       thematicBreakColor: thematicBreakColor,
-      imageConfig: imageConfig
+      imageConfig: imageConfig,
+      mermaidConfig: mermaidConfig
     )
   }
 
@@ -253,11 +253,11 @@ extension MarkdownRenderConfig {
       textContextMenu: textContextMenu,
       citationConfig: citationConfig,
       codeBlockConfig: codeBlockConfig,
-      mermaidConfig: mermaidConfig,
       blockSpacing: blockSpacing,
       textSelectionConfig: textSelectionConfig,
       thematicBreakColor: value,
-      imageConfig: imageConfig
+      imageConfig: imageConfig,
+      mermaidConfig: mermaidConfig
     )
   }
 
@@ -274,11 +274,11 @@ extension MarkdownRenderConfig {
       textContextMenu: textContextMenu,
       citationConfig: citationConfig,
       codeBlockConfig: codeBlockConfig,
-      mermaidConfig: value,
       blockSpacing: blockSpacing,
       textSelectionConfig: textSelectionConfig,
       thematicBreakColor: thematicBreakColor,
-      imageConfig: imageConfig
+      imageConfig: imageConfig,
+      mermaidConfig: value
     )
   }
 
@@ -295,11 +295,11 @@ extension MarkdownRenderConfig {
       textContextMenu: textContextMenu,
       citationConfig: citationConfig,
       codeBlockConfig: codeBlockConfig,
-      mermaidConfig: mermaidConfig,
       blockSpacing: blockSpacing,
       textSelectionConfig: textSelectionConfig,
       thematicBreakColor: thematicBreakColor,
-      imageConfig: value
+      imageConfig: value,
+      mermaidConfig: mermaidConfig
     )
   }
 }
