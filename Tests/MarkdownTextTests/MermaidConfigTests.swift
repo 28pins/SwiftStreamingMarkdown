@@ -35,10 +35,14 @@ final class MermaidConfigTests: XCTestCase {
   }
 
   func test_with_mermaid_config_preserves_other_fields() {
-    let base = MarkdownRenderConfig.default.withShouldAnimateText(value: false)
+    let imageConfig = ImageConfig(enabled: true, allowedImageTypes: [.assetCatalog])
+    let base = MarkdownRenderConfig.default
+      .withShouldAnimateText(value: false)
+      .withImageConfig(imageConfig)
     let updated = base.withMermaidConfig(.init(theme: .dracula, isEnabled: true))
 
     XCTAssertEqual(updated.mermaidConfig, .init(theme: .dracula, isEnabled: true))
+    XCTAssertEqual(updated.imageConfig, imageConfig)
     XCTAssertEqual(updated.blockQuoteStyle, base.blockQuoteStyle)
     XCTAssertFalse(updated.shouldAnimateText)
   }

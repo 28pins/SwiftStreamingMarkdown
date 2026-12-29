@@ -61,16 +61,21 @@ final class MermaidBlockRenderState: ObservableObject {
   @Published private(set) var preparedTheme: DiagramTheme?
   @Published private(set) var parseError: Error?
   private var requestID = UUID()
+  private var preparedSource: String?
 
   func prepare(
     code: String,
     theme: DiagramTheme,
     debounce: Duration = .milliseconds(300)
   ) async {
+    if preparedDiagram != nil, preparedSource == code, preparedTheme == theme {
+      return
+    }
     let currentRequestID = UUID()
     requestID = currentRequestID
     preparedDiagram = nil
     preparedTheme = nil
+    preparedSource = nil
     parseError = nil
     guard !code.isEmpty else { return }
 
@@ -82,6 +87,7 @@ final class MermaidBlockRenderState: ObservableObject {
       guard requestID == currentRequestID else { return }
       preparedDiagram = diagram
       preparedTheme = theme
+      preparedSource = code
     } catch is CancellationError {
       return
     } catch {

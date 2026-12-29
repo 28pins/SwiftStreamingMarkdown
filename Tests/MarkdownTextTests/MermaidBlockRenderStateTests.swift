@@ -86,5 +86,29 @@ final class MermaidBlockRenderStateTests: XCTestCase {
     observation.cancel()
     window.isHidden = true
   }
+
+  func test_view_task_keeps_invalid_diagram_as_code_fallback() async {
+    let state = MermaidBlockRenderState()
+    let view = MermaidBlockView(code: "not a Mermaid diagram", renderState: state)
+      .environment(\.markdownConfig, MarkdownRenderConfig.default.withMermaidConfig(.init(isEnabled: true)))
+    let failed = expectation(description: "MermaidBlockView reports a parse failure")
+    let observation = state.$parseError.sink { error in
+      if error != nil {
+        failed.fulfill()
+      }
+    }
+
+    let host = UIHostingController(rootView: view)
+    let window = UIWindow(frame: CGRect(x: 0, y: 0, width: 390, height: 844))
+    window.rootViewController = host
+    window.makeKeyAndVisible()
+
+    await fulfillment(of: [failed], timeout: 5)
+    XCTAssertNil(state.preparedDiagram)
+    XCTAssertNotNil(state.parseError)
+    observation.cancel()
+    window.isHidden = true
+  }
+
   #endif
 }
