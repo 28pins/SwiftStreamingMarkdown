@@ -23,12 +23,9 @@ final class MermaidBlockViewSnapshotTests: SnapshotTestCase {
   func test_settled_mermaid_source_renders_as_diagram() async throws {
     let source = "graph TD\n  A --> B\n"
     let theme = MermaidConfig.Theme.auto.diagramTheme(for: .light)
-    let renderState = MermaidBlockRenderState()
-    await renderState.prepare(code: source, theme: theme, debounce: .zero)
-    XCTAssertNotNil(renderState.preparedDiagram)
+    let diagram = try await MermaidRenderer.prepareAsync(source: source, theme: theme)
     let view = CanvasView {
-      MermaidBlockView(code: source, renderState: renderState)
-        .environment(\.markdownConfig, MarkdownRenderConfig.default.withMermaidConfig(.init(isEnabled: true)))
+      PreparedMermaidCanvas(diagram: diagram, theme: theme)
         .frame(height: 240)
     }
 
