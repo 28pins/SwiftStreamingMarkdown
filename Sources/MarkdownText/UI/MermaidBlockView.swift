@@ -4,6 +4,7 @@
 //
 
 import BeautifulMermaid
+import Combine
 import SwiftUI
 #if canImport(UIKit)
 import UIKit
@@ -20,8 +21,7 @@ struct MermaidBlockView: View {
 
   let code: String
 
-  @State private var preparedDiagram: PreparedDiagram?
-  @State private var parseError: Error?
+  @StateObject private var renderState = MermaidBlockRenderState()
 
   private var theme: DiagramTheme {
     config.mermaidConfig.theme.diagramTheme(for: colorScheme)
@@ -33,8 +33,10 @@ struct MermaidBlockView: View {
 
   var body: some View {
     Group {
-      if let preparedDiagram, parseError == nil {
-        PreparedMermaidCanvas(diagram: preparedDiagram, theme: theme)
+      if let preparedDiagram = renderState.preparedDiagram,
+        let preparedTheme = renderState.preparedTheme,
+        renderState.parseError == nil {
+        PreparedMermaidCanvas(diagram: preparedDiagram, theme: preparedTheme)
           .accessibilityElement(children: .ignore)
           .accessibilityLabel("Mermaid diagram")
           .accessibilityValue(code)
@@ -43,21 +45,38 @@ struct MermaidBlockView: View {
       }
     }
     .task(id: renderRequest) {
-      preparedDiagram = nil
-      parseError = nil
-      guard !code.isEmpty else { return }
+      await renderState.prepare(code: code, theme: theme)
+    }
+  }
+}
 
-      do {
-        try await Task.sleep(for: .milliseconds(300))
-        try Task.checkCancellation()
-        let diagram = try await MermaidRenderer.prepareAsync(source: code, theme: theme)
-        try Task.checkCancellation()
-        preparedDiagram = diagram
-      } catch is CancellationError {
-        return
-      } catch {
-        parseError = error
-      }
+@MainActor
+final class MermaidBlockRenderState: ObservableObject {
+  @Published private(set) var preparedDiagram: PreparedDiagram?
+  @Published private(set) var preparedTheme: DiagramTheme?
+  @Published private(set) var parseError: Error?
+
+  func prepare(
+    code: String,
+    theme: DiagramTheme,
+    debounce: Duration = .milliseconds(300)
+  ) async {
+    preparedDiagram = nil
+    preparedTheme = nil
+    parseError = nil
+    guard !code.isEmpty else { return }
+
+    do {
+      try await Task.sleep(for: debounce)
+      try Task.checkCancellation()
+      let diagram = try await MermaidRenderer.prepareAsync(source: code, theme: theme)
+      try Task.checkCancellation()
+      preparedDiagram = diagram
+      preparedTheme = theme
+    } catch is CancellationError {
+      return
+    } catch {
+      parseError = error
     }
   }
 }
