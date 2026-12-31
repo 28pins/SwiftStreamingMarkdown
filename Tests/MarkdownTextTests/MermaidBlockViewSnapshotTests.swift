@@ -12,7 +12,7 @@ import XCTest
 final class MermaidBlockViewSnapshotTests: SnapshotTestCase {
   func test_streaming_mermaid_source_uses_code_block_fallback() {
     let view = CanvasView {
-      MermaidBlockView(code: "graph TD\n  A --> B\n")
+      MermaidBlockView(code: "graph TD\n  A --> B\n", shouldPrepare: false)
         .environment(\.markdownConfig, MarkdownRenderConfig.default.withMermaidConfig(.init(isEnabled: true)))
         .frame(height: 240)
     }

@@ -22,9 +22,15 @@ struct MermaidBlockView: View {
   let code: String
 
   @StateObject private var renderState = MermaidBlockRenderState()
+  private let shouldPrepare: Bool
 
-  init(code: String, renderState: MermaidBlockRenderState? = nil) {
+  init(
+    code: String,
+    renderState: MermaidBlockRenderState? = nil,
+    shouldPrepare: Bool = true
+  ) {
     self.code = code
+    self.shouldPrepare = shouldPrepare
     _renderState = StateObject(wrappedValue: renderState ?? MermaidBlockRenderState())
   }
 
@@ -50,6 +56,7 @@ struct MermaidBlockView: View {
       }
     }
     .task(id: renderRequest) {
+      guard shouldPrepare else { return }
       await renderState.prepare(code: code, theme: theme)
     }
   }
